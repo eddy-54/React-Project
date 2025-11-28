@@ -3,6 +3,7 @@ import "./Navbar.css";
 import Pic from "./Pic.jpg";
 import { BsFillHandbagFill } from "react-icons/bs";
 import { AiOutlineSearch } from "react-icons/ai";
+import { GiHamburgerMenu } from "react-icons/gi"
 
 const Navbar = () => {
   return (
@@ -12,7 +13,9 @@ const Navbar = () => {
           <div className="space-1"></div>
           <div className="first-div">
             <ul>
+              <GiHamburgerMenu className="hamburger" />
               <AiOutlineSearch className="search" />
+              {/* <div className="ha">hamburg</div> */}
               <li>Catalog</li>
               <li>Collection points</li>
               <li>Who we are</li>
@@ -24,7 +27,7 @@ const Navbar = () => {
           <div className="second-div">
             <h1>CYCLE</h1>
             <ul>
-              <li>Delivery</li>
+              <li>Delivery </li>
               <li>Orders</li>
               <li>
                 Balance <span>21 points</span>

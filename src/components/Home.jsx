@@ -6,8 +6,10 @@ import { MdLocationOn } from "react-icons/md";
 import { AiOutlineInstagram } from "react-icons/ai";
 import { AiFillGoogleCircle } from "react-icons/ai";
 import { BsFacebook } from "react-icons/bs";
+import { GiHamburgerMenu } from "react-icons/gi"
 import Pic2 from "./Pic2.jpg";
 import Pic3 from "./Pic3.jpg";
+import girl from "./girl.jpg";
 
 const Home = () => {
   return (
@@ -53,10 +55,10 @@ const Home = () => {
               <span className="num">01</span>/05
             </div>
           </div>
-          <img src={Pic2} alt="" className="pica" />
+          <img src={girl} alt="" className="pica" />
           <p className="seclast-p">
             {" "}
-            <span>Violet striped dress</span> <br /> 12 points{" "}
+            <span>Cooton made pants with top</span> <br /> 12 points{" "}
           </p>
           <div className="last-div">
             <p className="last-p">
