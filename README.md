@@ -1,2 +1,2 @@
-**E-Commerce project in progress**
-For now, this is a Just a responsive landing webpage, but over time I will be adding more functionalities and gradually convert it to an e-commerce website.
+##**E-Commerce project in progress**
+For now, this is just a responsive landing webpage built with Create React App. Over time I'll add more functionalities and gradually convert it into a full e-commerce website. Migrating to Vite is on the roadmap) 
