@@ -58,7 +58,7 @@ const Home = () => {
           <img src={girl} alt="" className="pica" />
           <p className="seclast-p">
             {" "}
-            <span>Cooton made pants with top</span> <br /> 12 points{" "}
+            <span>Cotton made pants with top</span> <br /> 12 points{" "}
           </p>
           <div className="last-div">
             <p className="last-p">

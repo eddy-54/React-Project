@@ -33,7 +33,7 @@ const Navbar = () => {
                 Balance <span>21 points</span>
               </li>
               <div>
-              <img src={Pic} className="pic" />
+              <img src={Pic} alt='Pic' className="pic" />
               <BsFillHandbagFill className="handbag" />
               </div>
             </ul>
