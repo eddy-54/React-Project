@@ -1,0 +1,23 @@
+html{
+  font-size: 15px;
+}
+.body{
+  background-color: #f3e3d1;
+  padding: 0.8rem 4.66rem;
+  color: #eff1ee;
+  /* font-size: 1.2rem; */
+}
+
+@media (max-width: 1170px) {
+  html {
+    font-size: 13px;
+  }
+}
+@media (max-width: 930px) {
+  html {
+    font-size: 12px;
+  }
+  .seclast-p{
+    top:26.33rem
+  }
+}
