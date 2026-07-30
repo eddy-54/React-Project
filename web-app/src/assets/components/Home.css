@@ -4,6 +4,7 @@
 .master-div {
   display: flex;
   height: 36.667rem;
+  margin: 0;
   /* font-size: 15px; */
 }
 /* beginning of green side */
@@ -188,8 +189,21 @@ button:hover {
 .last-p {
   font-weight: 100;
   font-size: 0.8rem;
+  margin-right: 0.4rem;
 }
-.ig {
+.facebook {
+  color: #a38262;
+  background-color: #eff1ee;
+  border-radius: 50%;
+  padding: 0.2rem;
+}
+.google {
+  color: #a38262;
+  background-color: #eff1ee;
+  border-radius: 50%;
+  padding: 0.2rem;
+}
+.instagram {
   color: #a38262;
   background-color: #eff1ee;
   border-radius: 50%;
@@ -222,6 +236,11 @@ button:hover {
     top:26.33rem
   }
 } */
+ @media (max-width: 1041px) {
+  .last-div {
+    width: 40%;
+  }
+}
 /* ______________________________________________________________ */
 /* hamburger action */
 

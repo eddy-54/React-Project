@@ -5,7 +5,6 @@ import { MdLocationOn } from "react-icons/md";
 import { AiOutlineInstagram } from "react-icons/ai";
 import { AiFillGoogleCircle } from "react-icons/ai";
 import { BsFacebook } from "react-icons/bs";
-import { GiHamburgerMenu } from "react-icons/gi"
 // import Pic2 from "../Pic2.jpg";
 // import Pic3 from "../Pic3.jpg";
 import girl from "../girl.jpg";
@@ -64,9 +63,10 @@ const Home = () => {
               {" "}
               <span>1 extra point</span> for sharing{" "}
             </p>
-            <BsFacebook />
-            <AiFillGoogleCircle />
-            <AiOutlineInstagram className="ig" />
+            
+            <BsFacebook className="facebook" />
+            <AiFillGoogleCircle className="google" />
+            <AiOutlineInstagram className="instagram" />
           </div>
         </div>
       </div>
