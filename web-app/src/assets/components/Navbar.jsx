@@ -5,15 +5,22 @@ import { BsFillHandbagFill } from "react-icons/bs";
 import { AiOutlineSearch } from "react-icons/ai";
 import { GiHamburgerMenu } from "react-icons/gi";
 import {TiTimes} from 'react-icons/ti';
+import { IoIosArrowDown } from "react-icons/io";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isBrownMenuOpen, setIsBrownMenuOpen] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  const toggleBrownMenu = () => {
+    setIsBrownMenuOpen(!isBrownMenuOpen);
+  };
+
   return (
-    <div >
+    <div className="navbar-wrapper">
+      {isMenuOpen && <div className="page-overlay" onClick={toggleMenu}></div>}
       <nav>
         <div className="parent-div-1">
           <div className="space-1"></div>
@@ -31,13 +38,21 @@ const Navbar = () => {
         <div className="parent-div-2">
           <div className="second-div">
             <h1>CYCLE</h1>
-            <ul>
-              <li className="brown-side-lists">Delivery</li>
-              <li className="brown-side-lists">Orders</li>
+            <ul className='Brown-main-menu'>
+              {/* <ul className='brown-dropdown'>
+                <IoIosArrowDown className='arrowdown' onClick={toggleBrownMenu}/>
+                <li>Delivery</li>
+                <li>Orders</li>
+              </ul> */}
+              <IoIosArrowDown className='arrowdown' onClick={toggleBrownMenu}/>
+              <ul className='mini-menu'>
+              <li className={isBrownMenuOpen?"brown-side-list-open":"brown-side-lists"}>Delivery</li>
+              <li className={isBrownMenuOpen?"brown-side-list-open":"brown-side-lists"}>Orders</li>
+              </ul>
               <li className="balance">
                 Balance <span>21 points</span>
               </li>
-              <div>
+              <div className='icons'>
               <img src={Pic} className="pic" />
               <BsFillHandbagFill className="handbag" />
               </div>

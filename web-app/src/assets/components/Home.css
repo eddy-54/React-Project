@@ -13,7 +13,7 @@
   background-color: #52694e;
   height: 100%;
   width: 50%;
-  border-bottom-left-radius: 12px;
+  border-bottom-left-radius: 0.8rem;
   /* font-size: 15px; */
 }
 .p-1 {
@@ -101,7 +101,7 @@ button:hover {
   background-color: #a38262;
   height: 100%;
   width: 50%;
-  border-bottom-right-radius: 12px;
+  border-bottom-right-radius: 0.8rem;
 }
 .p1-text {
   position: absolute;
