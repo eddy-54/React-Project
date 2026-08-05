@@ -16,7 +16,7 @@ nav {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
-  z-index: 1;
+  z-index: 10;
 }
 
 /* nav {
@@ -248,13 +248,13 @@ span {
   }
 }
 @media (max-width: 930px) {
-  .Brown-main-menu{
-  /* display: flex;
+  /* .Brown-main-menu{
+  display: flex;
   flex-direction: column;
   justify-content: flex-start; */
   /* gap: 2.5rem;
-  align-items: flex-start; */
-}
+  align-items: flex-start;
+} */
 .mini-menu{
   position: absolute;
   display: flex;
@@ -267,9 +267,7 @@ span {
   padding: 0 1.5rem;
   
 }
-.icons{
-  
-}
+
   .brown-side-lists {
     display: none;
   }
