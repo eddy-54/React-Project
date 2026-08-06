@@ -161,7 +161,10 @@ ul div {
   display: flex;
   justify-content: space-around;
   list-style: none;
+  padding: 0;
+  gap: 0.75rem;
 }
+
 .mini-menu2{
   display: none;
 

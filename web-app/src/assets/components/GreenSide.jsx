@@ -1,0 +1,32 @@
+import { MdLocationOn } from "react-icons/md";
+
+const GreenSide = () => {
+  return (
+    <div className="green-side">
+      <p className="p-1">
+        Free clothes
+        <br /> for those who
+        <br /> care of nature
+      </p>
+      <p className="p-2">
+        Get <span>1 point for 1 kilo of plastic</span> which you bring to our
+        <br /> collection points. Then choose any clothes <br /> of recycled
+        materials for our catalog
+      </p>
+      <button>VIEW CATALOG</button>
+      <div className="circle">
+        Dress made <br /> from recycled <br /> materials <br />
+        <span className="points">16 points</span>
+      </div>
+      <div className="bottom-div">
+        <MdLocationOn className="loca" />
+        <p className="loca-text">
+          <span>The nearest plastic collection point</span>
+          <br /> 5542 Thundwerbird La Jolla
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default GreenSide;
