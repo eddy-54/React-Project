@@ -4,12 +4,12 @@ import BrownNav from "./BrownNav";
 
 const Navbar = () => {
   return (
-    <div className="navbar-wrapper">
+    < >
       <nav>
         <GreenNav />
         <BrownNav />
       </nav>
-    </div>
+    </>
   );
 };
 

@@ -4,6 +4,7 @@
 .master-div {
   display: flex;
   height: 36.667rem;
+  /* min-height: 100vh; */
   margin: 0;
   /* font-size: 15px; */
 }
@@ -53,12 +54,12 @@ button:hover {
 }
 .bottom-div {
   position: absolute;
-  top: 31.5rem;
-  /* left: 100px; */
+  top: 31.5rem; 
+  left: 2rem;
   display: flex;
   align-items: center;
-  margin: 2rem 0rem 2rem 1.6rem;
-  padding: 0;
+  /* margin: 2rem 0rem 2rem 1.6rem; */
+  /* padding: 0; */
 }
 .circle {
   position: absolute;
@@ -104,33 +105,36 @@ button:hover {
   border-bottom-right-radius: 0.8rem;
 }
 .p1-text {
-  position: absolute;
+  /* position: absolute;
   top: 0.67rem;
-  right: 2rem;
+  right: 2rem; */
   font-size: small;
   font-weight: 100;
-  /* margin: 10px 30px;
-    text-align: right; */
+  margin: 0.66rem 2rem;
+    text-align: right;
 }
 .mini-div {
   position: absolute;
   top: 5rem;
   right: 2rem;
+  /* margin-left: 25rem; */
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   width: 25%;
+  
 }
 .arrows {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   /* max-width: 100%; */
 }
 .num {
   font-size: xx-large;
   font-weight: 200;
   vertical-align: baseline;
+    /* text-align: right; */
 }
 .five {
   font-weight: 100;

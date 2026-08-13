@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BsFillHandbagFill } from "react-icons/bs";
 import { IoIosArrowDown } from "react-icons/io";
+import { NavLink } from "react-router-dom";
 import Pic from "../Pic.jpg";
 
 const BrownNav = () => {
@@ -22,14 +23,14 @@ const BrownNav = () => {
                 isBrownMenuOpen ? "brown-side-list-open" : "brown-side-lists"
               }
             >
-              Delivery
+             <NavLink to="/delivery">Delivery</NavLink>
             </li>
             <li
               className={
                 isBrownMenuOpen ? "brown-side-list-open" : "brown-side-lists"
               }
             >
-              Orders
+              <NavLink to="/orders">Orders</NavLink>
             </li>
           </ul>
           <li className="balance">

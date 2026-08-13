@@ -75,8 +75,7 @@ const BrownSide = () => {
           <IoIosArrowForward className="arrow-2" onClick={nextImage} />
         </div>
         <div className="five">
-          <span className="num">{currentIndex + 1}</span>/
-          {imageArray.length < 10 ? `0${imageArray.length}` : imageArray.length}
+          <span className="num">{currentIndex + 1}</span>/{imageArray.length < 10 ? `0${imageArray.length}` : imageArray.length}
         </div>
       </div>
       <img src={imageArray[currentIndex].imagePath} alt="" className="pica" />
