@@ -1,16 +1,12 @@
 .collection-points {
-  background: linear-gradient(135deg, #a38262, #52694e);
+ background: linear-gradient(90deg, #52694e, #a38262);
   padding: 2rem;
   margin: 0 auto;
 }
 /* Make the balance look like a digital wallet */
 .balance-hero {
   text-align: center;
-  background: linear-gradient(
-    135deg,
-    #a38262,
-    #52694e
-  ); /* Using your blended colors! */
+  background: linear-gradient(90deg, #52694e, #a38262);; /* Using your blended colors! */
   padding: 3rem 1rem;
   border-radius: 1rem;
   margin-bottom: 3rem;
@@ -31,6 +27,11 @@
   text-transform: uppercase;
   letter-spacing: 2px;
 }
+h3{
+    color: #eff1ee;
+    text-align: center;
+    /* margin-bottom: 2rem; */
+}
 
 /* Arrange the steps in a clean row */
 .steps-grid {
@@ -48,6 +49,9 @@
 }
 
 /* Style the physical locations */
+.locations-section{
+    color: #333;
+}
 .locations-list {
   display: flex;
   flex-direction: column;

@@ -4,7 +4,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { NavLink } from "react-router-dom";
 import Pic from "../Pic.jpg";
 
-const BrownNav = () => {
+const BrownNav = ({userPoints}) => {
   const [isBrownMenuOpen, setIsBrownMenuOpen] = useState(false);
 
   const toggleBrownMenu = () => {
@@ -34,7 +34,7 @@ const BrownNav = () => {
             </li>
           </ul>
           <li className="balance">
-            Balance <span>21 points</span>
+            Balance: <span>{userPoints}</span>
           </li>
           <div className="icons">
             <img src={Pic} className="pic" />

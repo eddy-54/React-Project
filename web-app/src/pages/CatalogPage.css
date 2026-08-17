@@ -1,15 +1,16 @@
 .catalog{
-    background: linear-gradient(135deg, #a38262, #52694e);
+    background: linear-gradient(90deg, #52694e, #a38262);
     padding: 1rem;
+    font-weight:100;
 }
 /* Puts the sidebar on the left and the grid on the right */
 /* .catalog-content {
   display: flex;
   gap: 2rem;
   padding: 2rem;
-} */
+}  */
 
-/* .catalog-sidebar {
+/* /* .catalog-sidebar {
   width: 200px;
   max-height: 500px;
 }
@@ -23,7 +24,7 @@
 .sidebar-list :hover{
     background-color: rgba(82, 105, 78,0.2);
     color: black;
-} */
+} 
 /* The Grid Setup */
 .product-grid {
   flex-grow: 1; /* Takes up the rest of the space */
