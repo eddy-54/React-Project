@@ -57,7 +57,7 @@ const GreenNav = () => {
             <input
               ref={inputRef}
               type="text"
-              placeholder="Search for something"
+              placeholder="Search for an item"
               className="input"
             />
           </div>

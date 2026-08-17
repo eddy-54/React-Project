@@ -1,4 +1,5 @@
 import { MdLocationOn } from "react-icons/md";
+import { NavLink } from "react-router-dom";
 
 const GreenSide = () => {
   return (
@@ -13,7 +14,9 @@ const GreenSide = () => {
         <br /> collection points. Then choose any clothes <br /> of recycled
         materials for our catalog
       </p>
-      <button>VIEW CATALOG</button>
+      <button><NavLink to="/catalog" >
+                  VIEW CATALOG
+                </NavLink></button>
       <div className="circle">
         Dress made <br /> from recycled <br /> materials <br />
         <span className="points">16 points</span>

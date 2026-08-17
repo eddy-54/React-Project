@@ -1,0 +1,55 @@
+.catalog{
+    background: linear-gradient(135deg, #a38262, #52694e);
+    padding: 1rem;
+}
+/* Puts the sidebar on the left and the grid on the right */
+/* .catalog-content {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+} */
+
+/* .catalog-sidebar {
+  width: 200px;
+  max-height: 500px;
+}
+.sidebar-list{
+    height: auto;
+    width: auto;
+    border: solid  ;
+    background: linear-gradient(135deg, #a38262, #52694e);
+    border-color: linear-gradient(135deg, #a38262, #52694e);
+}
+.sidebar-list :hover{
+    background-color: rgba(82, 105, 78,0.2);
+    color: black;
+} */
+/* The Grid Setup */
+.product-grid {
+  flex-grow: 1; /* Takes up the rest of the space */
+  display: grid;
+  
+  /* THIS IS THE MAGIC LINE: */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Styling the individual cards */
+.product-card {
+  border: 1px solid #cfcbca;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px); /* Makes the card lift up slightly when hovered */
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; 
+  border-radius: 0.5rem;
+}
