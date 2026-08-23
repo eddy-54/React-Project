@@ -1,27 +1,26 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./DeliveryPage.css";
-const DeliveryPage = ({userPoints}) => {
-  const navigate = useNavigate();
-
-  // 1. Set up state to track the user's typing
+const DeliveryPage = ({ userPoints }) => {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
     address: "",
     city: "",
-    deliveryMethod: "eco-pickup", // Default selection
+    deliveryMethod: "eco-pickup",
   });
 
   // Dummy data for what is in their cart right now
-  const cartItems = [
-    { id: 1, name: "Upcycled Plastic Jacket", points: 18 },
-    { id: 3, name: "Organic Cotton Tote", points: 5 },
-  ];
+  // const cartItems = [
+  //   { id: 1, name: "Upcycled Plastic Jacket", points: 18 },
+  //   { id: 3, name: "Organic Cotton Tote", points: 5 },
+  // ];
+const navigate = useNavigate()
+  const location = useLocation();
+  const cartItems = location.state?.cartData || [];
 
   const totalPoints = cartItems.reduce((total, item) => total + item.points, 0);
 
-  // 2. Handle input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -30,12 +29,20 @@ const DeliveryPage = ({userPoints}) => {
     });
   };
 
-  // 3. Handle the final submit
   const handleSubmit = (e) => {
-    e.preventDefault(); // Prevents the page from refreshing
+    e.preventDefault();
+    if (
+      !formData.fullName ||
+      !formData.phone ||
+      !formData.address ||
+      !formData.city
+    ) {
+      alert("Please fill the form.");
+     
+      return;
+    }
     alert(`Order placed successfully for ${formData.fullName}!`);
-    // After ordering, you could navigate them back home or to a success page:
-    // navigate('/');
+     navigate("/orders", { state: { cartItems } })
   };
 
   return (
@@ -112,16 +119,14 @@ const DeliveryPage = ({userPoints}) => {
             Home Delivery (Costs 2 Points)
           </label>
         </div>
-
-        
       </form>
 
       {/* RIGHT SIDE: Order Summary */}
       <div className="order-summary">
         <h2>Order Summary</h2>
         <div className="summary-items">
-          {cartItems.map((item) => (
-            <div className="summary-row" key={item.id}>
+          {cartItems.map((item, index) => (
+            <div className="summary-row" key={index}>
               <span>{item.name}</span>
               <span>{item.points} pts</span>
             </div>
@@ -140,10 +145,11 @@ const DeliveryPage = ({userPoints}) => {
             Your Wallet: <strong>{userPoints} Points</strong>
           </p>
           <p>
-            Remaining After Order: <strong>{userPoints - totalPoints} Points</strong>
+            Remaining After Order:{" "}
+            <strong>{userPoints - totalPoints} Points</strong>
           </p>
         </div>
-        <button type="submit" className="confirm-btn">
+        <button type="submit" className="confirm-btn" onClick={handleSubmit}>
           Confirm Order
         </button>
       </div>

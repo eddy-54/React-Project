@@ -2,14 +2,14 @@ import "./Navbar.css";
 import GreenNav from "./GreenNav";
 import BrownNav from "./BrownNav";
 
-const Navbar = ({userPoints}) => {
+const Navbar = ({userPoints, cart}) => {
   return (
-    < >
+    <div className="navbar">
       <nav>
         <GreenNav />
-        <BrownNav userPoints={userPoints}/>
+        <BrownNav userPoints={userPoints} cart={cart}/>
       </nav>
-    </>
+    </div>
   );
 };
 

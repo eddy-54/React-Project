@@ -1,0 +1,12 @@
+.orders-container{
+    position: relative;
+    color: #eff1ee;
+    background: linear-gradient(90deg, #52694e, #a38262);
+    padding: 2rem;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 3fr 2fr; /* 3 parts form, 2 parts summary */
+     gap: 3rem;
+    max-width: 1100px;
+    padding: 2rem;
+} 

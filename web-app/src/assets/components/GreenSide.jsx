@@ -14,7 +14,7 @@ const GreenSide = () => {
         <br /> collection points. Then choose any clothes <br /> of recycled
         materials for our catalog
       </p>
-      <button><NavLink to="/catalog" >
+      <button className="catalog-btn"><NavLink to="/catalog" >
                   VIEW CATALOG
                 </NavLink></button>
       <div className="circle">

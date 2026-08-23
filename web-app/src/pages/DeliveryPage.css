@@ -64,9 +64,10 @@
 }
 
 .confirm-btn {
-    position:absolute;
+    /* position:absolute;
     right: 2rem;
-    top: 27rem;
+    top: 27rem; */
+    display: block;
   background-color: #3b4c38;
   color: white;
   padding: 1rem;

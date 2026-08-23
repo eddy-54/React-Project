@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { BsFillHandbagFill } from "react-icons/bs";
 import { IoIosArrowDown } from "react-icons/io";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Pic from "../Pic.jpg";
 
-const BrownNav = ({userPoints}) => {
+const BrownNav = ({ userPoints, cart }) => {
   const [isBrownMenuOpen, setIsBrownMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const toggleBrownMenu = () => {
     setIsBrownMenuOpen(!isBrownMenuOpen);
@@ -23,7 +24,7 @@ const BrownNav = ({userPoints}) => {
                 isBrownMenuOpen ? "brown-side-list-open" : "brown-side-lists"
               }
             >
-             <NavLink to="/delivery">Delivery</NavLink>
+              <NavLink to="/delivery">Delivery</NavLink>
             </li>
             <li
               className={
@@ -38,7 +39,15 @@ const BrownNav = ({userPoints}) => {
           </li>
           <div className="icons">
             <img src={Pic} className="pic" />
-            <BsFillHandbagFill className="handbag" />
+            <BsFillHandbagFill
+              className="handbag-icon"
+              disabled={cart.length === 0}
+              onClick={() =>
+                navigate("/delivery", { state: { cartData: cart } })
+              }
+            />
+            {/* c */}
+            <div className={cart.length === 0 ? "cart-disabled" : "cart"}>{cart.length} </div>
           </div>
         </ul>
       </div>
