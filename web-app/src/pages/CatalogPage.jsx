@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "./CatalogPage.css";
 
-const CatalogPage = ({userPoints,cart,setCart}) => {
-  const [catalogItems, setCatalogItems] = useState([
+const CatalogPage = ({ userPoints, cart, setCart }) => {
+  const [catalogItems] = useState([
     {
       id: 1,
       imagePath: "/images/Recyclingdress.jpeg",
@@ -54,38 +54,45 @@ const CatalogPage = ({userPoints,cart,setCart}) => {
     },
     {
       id: 8,
-      imagePath: "/images/images (6).jpeg",
+      imagePath: "/images/images (1).jpeg",
       name: "Dress",
       description: "Dress made from recycled plasic",
       points: 22,
     },
     {
       id: 9,
-      imagePath: "/images/images (5).jpeg",
+      imagePath: "/images/images (3).jpeg",
       name: "Dress",
-      description: "Dress made from recycled plasic",
+      description: "Dress made from recycled decorative plastic",
       points: 22,
     },
     {
       id: 10,
-      imagePath: "/images/images (4).jpeg",
+      imagePath: "/images/images (2).jpeg",
       name: "Dress",
-      description: "Dress made from caution tape",
+      description: "Dress made from abandonded posters",
+      points: 22,
+    },
+    {
+      id: 11,
+      imagePath: "/images/Everyday Lifestyle.jpeg",
+      name: "Two Piece",
+      description: "Two piece made from recycled paper",
       points: 22,
     },
   ]);
-  
-  
+
   const addToCart = (selectedItem) => {
-    
     setCart([...cart, selectedItem]);
   };
   return (
     <div className="catalog">
       <h1>Catalog</h1>
       <p>Browse our available products and collections.</p>
-      <p>You have <span className="points">{userPoints} points</span> available.</p>
-      
+      <p>
+        You have <span className="points">{userPoints} points</span> available.
+      </p>
+
       {/* <div className="catalog-items">
         {catalogItems.map((item) => (
           <div key={item.id} className="catalog-item">
@@ -108,17 +115,20 @@ const CatalogPage = ({userPoints,cart,setCart}) => {
         </aside> */}
         <div className="product-grid">
           {/* This is where the React magic happens! */}
-          {catalogItems.map((item) => (
-            <div className="product-card" key={item.id}>
+          {catalogItems.map((item, index) => (
+            <div
+              className="product-card"
+              key={item.id}
+              style={{ "--card-index": index }}
+            >
               <img src={item.imagePath} alt={item.name} />
               <h4>{item.name}</h4>
               <p>{item.description}</p>
               <p className="point-price">{item.points} Points</p>
 
               {/* Conditional rendering: if it costs more than the user has, disable the button! */}
-              <button 
-                className="redeem-btn" 
-                
+              <button
+                className="redeem-btn"
                 disabled={item.points > userPoints}
                 onClick={() => addToCart(item)}
               >

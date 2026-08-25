@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./DeliveryPage.css";
-const DeliveryPage = ({ userPoints }) => {
+const DeliveryPage = ({ userPoints, setCart }) => {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -42,6 +42,7 @@ const navigate = useNavigate()
       return;
     }
     alert(`Order placed successfully for ${formData.fullName}!`);
+    setCart([])
      navigate("/orders", { state: { cartItems } })
   };
 

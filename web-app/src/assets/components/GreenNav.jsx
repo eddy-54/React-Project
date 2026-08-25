@@ -6,12 +6,31 @@ import { NavLink } from "react-router-dom";
 
 const GreenNav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuClosing, setIsMenuClosing] = useState(false);
   const [searchState, setSearchState] = useState(false);
   const inputRef = useRef(null);
   const searchRef = useRef(null);
+  const menuRef = useRef(null);
+  const menuTimeoutRef = useRef(null);
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    if (isMenuOpen) {
+      setIsMenuClosing(true);
+      menuTimeoutRef.current = setTimeout(() => {
+        setIsMenuOpen(false);
+        setIsMenuClosing(false);
+      }, 300);
+      return;
+    }
+
+    clearTimeout(menuTimeoutRef.current);
+    setIsMenuClosing(false);
+    setIsMenuOpen(true);
+  };
+  const closeMenu = () => {
+    clearTimeout(menuTimeoutRef.current);
+    setIsMenuClosing(false);
+    setIsMenuOpen(false);
   };
   function toggleSearch() {
     setSearchState(!searchState);
@@ -23,6 +42,17 @@ const GreenNav = () => {
   }, [searchState]);
   useEffect(() => {
     function handleClickOutside(event) {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        if (isMenuOpen) {
+          setIsMenuClosing(true);
+          clearTimeout(menuTimeoutRef.current);
+          menuTimeoutRef.current = setTimeout(() => {
+            setIsMenuOpen(false);
+            setIsMenuClosing(false);
+          }, 300);
+        }
+      }
+
       if (searchRef.current && !searchRef.current.contains(event.target)) {
         setSearchState(false);
       }
@@ -30,6 +60,9 @@ const GreenNav = () => {
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isMenuOpen]);
+  useEffect(() => {
+    return () => clearTimeout(menuTimeoutRef.current);
   }, []);
 
   return (
@@ -37,7 +70,8 @@ const GreenNav = () => {
       <div className="space-1"></div>
       <div className="first-div">
         <ul
-          className={`${isMenuOpen ? "MenuOpen" : "Normal-menu"} ${searchState ? "nav-search-open" : ""}`}
+          ref={menuRef}
+          className={`${isMenuOpen ? "MenuOpen" : "Normal-menu"} ${isMenuClosing ? "menu-closing" : ""} ${searchState ? "nav-search-open" : ""}`}
         >
           {/* icons and nav items hidden while search is open */}
           {!searchState &&
@@ -67,31 +101,28 @@ const GreenNav = () => {
               <li
                 className={isMenuOpen ? "MenuOpen-lists" : "MenuClosed-lists"}
               >
-                <NavLink to="/catalog" onClick={() => setIsMenuOpen(false)}>
+                <NavLink to="/catalog" onClick={closeMenu}>
                   Catalog
                 </NavLink>
               </li>
               <li
                 className={isMenuOpen ? "MenuOpen-lists" : "MenuClosed-lists"}
               >
-                <NavLink
-                  to="/collection-points"
-                  onClick={() => setIsMenuOpen(false)}
-                >
+                <NavLink to="/collection-points" onClick={closeMenu}>
                   Collection points
                 </NavLink>
               </li>
               <li
                 className={isMenuOpen ? "MenuOpen-lists" : "MenuClosed-lists"}
               >
-                <NavLink to="/" onClick={() => setIsMenuOpen(false)}>
+                <NavLink to="/" onClick={closeMenu}>
                   Who we are
                 </NavLink>
               </li>
             </>
           )}
         </ul>
-        <h1>FREE</h1>
+        <h1 className="nav-h1">FREE</h1>
       </div>
     </div>
   );

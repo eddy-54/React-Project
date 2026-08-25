@@ -6,12 +6,12 @@ const GreenSide = () => {
     <div className="green-side">
       <p className="p-1">
         Free clothes
-        <br /> for those who
-        <br /> care of nature
+        <br className="br"/> for those who
+        <br className="br"/> care of nature
       </p>
       <p className="p-2">
         Get <span>1 point for 1 kilo of plastic</span> which you bring to our
-        <br /> collection points. Then choose any clothes <br /> of recycled
+        <br className="br"/> collection points. Then choose any clothes <br /> of recycled
         materials for our catalog
       </p>
       <button className="catalog-btn"><NavLink to="/catalog" >

@@ -47,6 +47,18 @@ const BrownSide = () => {
       name: "sustainable trousers",
       points: "22",
     },
+    {
+      id: 8,
+      imagePath: "/images/image (6).jpeg",
+      name: "sustainable trousers",
+      points: "17",
+    },
+    {
+      id: 9,
+      imagePath: "/images/image (5).jpeg",
+      name: "sustainable trousers",
+      points: "11",
+    },
   ]);
   // const [arrowState, setArrowState] = useState(false);
   // function changeArrowState() {
@@ -79,8 +91,8 @@ const BrownSide = () => {
       </p>
       <div className="mini-div">
         <div className="arrows">
-          <IoIosArrowBack className="arrow-1" onClick={nextImage} />
-          <IoIosArrowForward className="arrow-2" onClick={prevImage} />
+          <IoIosArrowBack className="arrow-1" onClick={prevImage} />
+          <IoIosArrowForward className="arrow-2" onClick={nextImage} />
         </div>
         <div className="five">
           <span className="num">{currentIndex + 1}</span>/
