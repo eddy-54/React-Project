@@ -49,13 +49,13 @@ const BrownSide = () => {
     },
     {
       id: 8,
-      imagePath: "/images/image (6).jpeg",
+      imagePath: "/images/images (6).jpeg",
       name: "sustainable trousers",
       points: "17",
     },
     {
       id: 9,
-      imagePath: "/images/image (5).jpeg",
+      imagePath: "/images/images (5).jpeg",
       name: "sustainable trousers",
       points: "11",
     },
